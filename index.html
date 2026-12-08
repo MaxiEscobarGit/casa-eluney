@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f3ee">
+<meta name="theme-color" content="#f3efe7">
 <!--build:head-->
 <title>Casa Eluney · Alquiler temporario en Bariloche</title>
 <meta name="description" content="Pequeña Eluney y Gran Eluney: dos casas equipadas para 3 y hasta 5 personas en Barrio La Cumbre, a menos de 5 minutos del Centro Cívico de Bariloche.">
@@ -19,376 +19,324 @@
 <meta name="twitter:title" content="Casa Eluney · Alquiler temporario en Bariloche">
 <meta name="twitter:description" content="Pequeña Eluney y Gran Eluney: dos casas equipadas para 3 y hasta 5 personas en Barrio La Cumbre, a menos de 5 minutos del Centro Cívico de Bariloche.">
 <meta name="twitter:image" content="https://casaeluney.ar/images/hero-desktop.jpeg">
-<link rel="preload" as="image" href="/images/hero-desktop.webp" media="(min-width:769px)" fetchpriority="high">
-<link rel="preload" as="image" href="/images/hero-mobile.webp" media="(max-width:768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/bariloche/circuito-chico.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","@id":"https://casaeluney.ar/#lodging","name":"Casa Eluney","description":"Dos casas de alquiler temporario en Barrio La Cumbre, Bariloche: Pequeña Eluney (hasta 3 personas) y Gran Eluney (hasta 5 personas), totalmente equipadas y a 5 minutos del Centro Cívico.","url":"https://casaeluney.ar/","image":["https://casaeluney.ar/images/hero-desktop.jpeg","https://casaeluney.ar/images/og-pequena.jpg","https://casaeluney.ar/images/og-gran.jpg"],"telephone":"+5492944581980","address":{"@type":"PostalAddress","streetAddress":"Tronador 2084","addressLocality":"San Carlos de Bariloche","addressRegion":"Río Negro","postalCode":"8400","addressCountry":"AR"},"checkinTime":"15:00","checkoutTime":"10:00","petsAllowed":false,"smokingAllowed":false,"sameAs":["https://www.instagram.com/alquiler.bariloche.eluney","https://www.booking.com/hotel/ar/eluney-casa-en-bariloche.es.html"],"containsPlace":[{"@id":"https://casaeluney.ar/pequena-eluney/#house"},{"@id":"https://casaeluney.ar/gran-eluney/#house"}]}</script>
 <!--/build:head-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=10">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 </head>
 <body data-house="">
 <div class="page">
 
-  <header style="position:fixed;top:0;left:0;right:0;z-index:50;padding:12px 16px">
-    <div style="max-width:1120px;margin:0 auto;padding:10px 14px 10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;background:oklch(99% 0.006 75 / 0.62);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);border:1px solid oklch(100% 0 0 / 0.55);border-radius:100px;box-shadow:0 1px 0 oklch(100% 0 0 / 0.6) inset,0 10px 34px oklch(30% 0.02 75 / 0.12)">
-      <a href="/" style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px;letter-spacing:-0.02em;color:oklch(24% 0.01 75)">Casa Eluney</a>
-      <button id="nav-toggle" class="nav-toggle" aria-label="Menú" aria-expanded="false" aria-controls="nav-mobile">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-      <nav id="main-nav" style="align-items:center;gap:6px;flex-wrap:nowrap">
-        <a href="/" class="h-nav" style="font-size:13.5px;font-weight:500;color:oklch(45% 0.01 75);padding:8px 12px;border-radius:100px;transition:background .2s ease;white-space:nowrap">Inicio</a>
-        <a href="/pequena-eluney/" class="nav-house-link nav-house h-nav" data-house="pequena" style="font-size:13.5px;font-weight:500;color:oklch(45% 0.01 75);background:transparent;padding:8px 12px;border-radius:100px;transition:background .2s ease;white-space:nowrap">Pequeña Eluney</a>
-        <a href="/gran-eluney/" class="nav-house-link nav-house h-nav" data-house="gran" style="font-size:13.5px;font-weight:500;color:oklch(45% 0.01 75);background:transparent;padding:8px 12px;border-radius:100px;transition:background .2s ease;white-space:nowrap">Gran Eluney</a>
-        <a href="/#resenas" class="h-nav" style="font-size:13.5px;font-weight:500;color:oklch(45% 0.01 75);padding:8px 12px;border-radius:100px;transition:background .2s ease;white-space:nowrap">Reseñas</a>
-        <a href="/#ubicacion" class="h-nav" style="font-size:13.5px;font-weight:500;color:oklch(45% 0.01 75);padding:8px 12px;border-radius:100px;transition:background .2s ease;white-space:nowrap">Ubicación</a>
-        <a href="/#actividades" class="h-nav" style="font-size:13.5px;font-weight:500;color:oklch(45% 0.01 75);padding:8px 12px;border-radius:100px;transition:background .2s ease;white-space:nowrap">Actividades</a>
-        <a href="https://wa.me/5492944581980?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20en%20Bariloche." class="wa-link h-wa" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:oklch(98% 0.01 75);padding:10px 16px;border-radius:100px;margin-left:4px;transition:transform .2s ease,background .2s ease;white-space:nowrap;background-color:#47DD42">WhatsApp</a>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header id="site-header" class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="brand">Casa Eluney</a>
+      <nav id="main-nav" aria-label="Principal">
+        <a href="/pequena-eluney/" class="nav-house" data-house="pequena">Pequeña Eluney</a>
+        <a href="/gran-eluney/" class="nav-house" data-house="gran">Gran Eluney</a>
+        <a href="/#eluney">Eluney</a>
+        <a href="/#actividades">Bariloche</a>
+        <a href="/#resenas">Reseñas</a>
+        <a href="/#ubicacion">Ubicación</a>
       </nav>
+      <a href="https://wa.me/5492944581980?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20en%20Bariloche." class="btn btn-sm header-cta wa-link" target="_blank" rel="noopener">Consultar</a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Menú" aria-expanded="false" aria-controls="nav-mobile"><span></span><span></span></button>
     </div>
   </header>
 
   <div id="nav-mobile" class="nav-mobile">
-    <a href="/" class="nav-m">Inicio</a>
-    <a href="/pequena-eluney/" class="nav-house nav-m" data-house="pequena">Pequeña Eluney</a>
-    <a href="/gran-eluney/" class="nav-house nav-m" data-house="gran">Gran Eluney</a>
-    <a href="/#resenas" class="nav-m">Reseñas</a>
-    <a href="/#ubicacion" class="nav-m">Ubicación</a>
-    <a href="/#actividades" class="nav-m">Actividades</a>
-    <a href="https://wa.me/5492944581980?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20en%20Bariloche." class="wa-link nav-m">WhatsApp</a>
+    <a href="/">Inicio</a>
+    <a href="/pequena-eluney/" class="nav-house" data-house="pequena">Pequeña Eluney</a>
+    <a href="/gran-eluney/" class="nav-house" data-house="gran">Gran Eluney</a>
+    <a href="/#eluney">Eluney</a>
+    <a href="/#actividades">Bariloche</a>
+    <a href="/#resenas">Reseñas</a>
+    <a href="/#ubicacion">Ubicación</a>
+    <a href="https://wa.me/5492944581980?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20en%20Bariloche." class="btn wa-link" target="_blank" rel="noopener">Escribir por WhatsApp</a>
   </div>
 
   <!--build:main-->
   <main id="view-home">
 
-    <section class="nav-below-header" style="position:relative;padding:16px">
-      <div class="hero-box" style="position:relative;max-width:1240px;margin:0 auto;border-radius:34px;overflow:hidden;display:flex;align-items:flex-end;box-shadow:0 30px 80px oklch(30% 0.02 75 / 0.22)">
-        <picture style="position:absolute;inset:0;z-index:0">
-          <source media="(min-width:769px)" srcset="/images/hero-desktop.webp">
-          <img class="fill" src="/images/hero-mobile.webp" alt="Casa Eluney en invierno, con nieve en el jardín y Eluney, la perra de la casa" fetchpriority="high">
-        </picture>
-        <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(to top,oklch(18% 0.02 250 / 0.62),oklch(18% 0.02 250 / 0.18) 45%,transparent 72%)"></div>
-        <div class="hero-inner" style="position:relative;z-index:2;width:100%">
-          <div style="max-width:680px;animation:fadeUp .7s ease both">
-            <div style="font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:oklch(94% 0.03 210);text-shadow:0 1px 12px oklch(18% 0.02 250 / 0.5)">BARILOCHE</div>
-            <h1 style="font-family:'Sora',sans-serif;font-size:clamp(38px,7vw,68px);line-height:1.02;font-weight:700;margin:14px 0 16px;letter-spacing:-0.035em;color:white;text-shadow:0 2px 24px oklch(18% 0.02 250 / 0.45)">Casa Eluney</h1>
-            <p style="font-size:clamp(15px,2.2vw,18px);line-height:1.55;color:oklch(98% 0.005 75 / 0.95);max-width:520px;margin:0 0 26px;text-shadow:0 1px 16px oklch(18% 0.02 250 / 0.5)">Dos casas totalmente equipadas para 3 y hasta 5 personas, listas para que disfrutes tu próxima escapada.</p>
-            <div class="hero-cta">
-              <a href="/pequena-eluney/" class="h-glass" style="font-size:14.5px;font-weight:600;color:white;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid oklch(100% 0 0 / 0.35);padding:14px 26px;border-radius:100px;transition:transform .2s ease,background .2s ease;background-color:#0000003B">Pequeña Eluney</a>
-              <a href="/gran-eluney/" class="h-glass" style="font-size:14.5px;font-weight:600;color:white;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid oklch(100% 0 0 / 0.35);padding:14px 26px;border-radius:100px;transition:transform .2s ease,background .2s ease;background-color:#0000003B">Gran Eluney</a>
-            </div>
+    <section class="hero hero-home" id="contenido">
+      <div class="hero-bg" data-hero><img src="/images/bariloche/circuito-chico.webp" alt="Vista de lagos, bosques y cerros del Circuito Chico" fetchpriority="high"></div>
+      <div class="wrap hero-content" data-hero-content>
+        <span class="label">Alquiler temporario · San Carlos de Bariloche</span>
+        <h1 class="display">Casa <em>Eluney</em></h1>
+        <div class="hero-foot">
+          <p>Dos casas equipadas para 3 y hasta 5 personas en Barrio La Cumbre, a cinco minutos del Centro Cívico.</p>
+          <div class="facts">
+            <div><b><!--build:score-->
+9,7
+<!--/build:score--></b><span>en Booking</span></div>
+            <div><b>2</b><span>casas</span></div>
+            <div><b>5′</b><span>al centro</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section style="max-width:1120px;margin:0 auto;padding:clamp(64px,10vw,120px) 24px">
-      <div style="max-width:760px">
-        <div style="font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:oklch(52% 0.07 145)">Alquiler temporario en Bariloche</div>
-        <h2 style="font-family:'Sora',sans-serif;font-size:clamp(30px,4.6vw,46px);font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin:16px 0 20px">Dos casas en un mismo lugar, para disfrutar Bariloche.</h2>
-        <p style="font-size:clamp(16px,2.2vw,19px);line-height:1.65;color:oklch(45% 0.01 75);margin:0">Pequeña Eluney y Gran Eluney en Barrio La Cumbre, a menos de 5 minutos del Centro Cívico de Bariloche. Podés alquilar una sola casa o las dos juntas para reunir a todo el grupo.</p>
+    <section class="manifesto">
+      <div class="wrap">
+        <p class="display words" data-words>Pequeña Eluney y Gran Eluney comparten un mismo jardín en un barrio tranquilo de Bariloche. Podés alquilar una sola casa o las dos juntas, para reunir a todo el grupo.</p>
       </div>
     </section>
 
-    <section style="max-width:1120px;margin:0 auto;padding:0 24px clamp(64px,10vw,110px)">
-      <h2 style="font-family:'Sora',sans-serif;font-size:clamp(26px,3.6vw,36px);font-weight:700;letter-spacing:-0.03em;margin:0 0 32px;text-align:center">Elegí tu casa</h2>
-      <div class="grid-cards">
-
-        <div class="h-card" style="background:oklch(100% 0 0 / 0.6);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid oklch(100% 0 0 / 0.75);border-radius:28px;overflow:hidden;box-shadow:0 18px 46px oklch(30% 0.02 75 / 0.12);transition:transform .3s ease,box-shadow .3s ease">
-          <div class="house-media">
-            <img class="fill" loading="lazy" decoding="async" src="/images/sm/pequena-cover.webp" srcset="/images/sm/pequena-cover.webp 600w, /images/pequena-cover.webp 1600w" sizes="(min-width:769px) 540px, 92vw" alt="Foto de Pequeña Eluney">
-            <div style="position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px">
-              <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:oklch(28% 0.01 75);background:oklch(100% 0 0 / 0.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:7px 13px;border-radius:100px"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Hasta 3 personas</span>
-            </div>
-          </div>
-          <div class="house-body">
-            <div style="font-size:12px;font-weight:600;letter-spacing:.1em;color:oklch(48% 0.10 210);margin-bottom:6px">CASA PRINCIPAL</div>
-            <h3 style="font-family:'Sora',sans-serif;font-size:23px;font-weight:700;letter-spacing:-0.02em;margin:0 0 8px">Pequeña Eluney</h3>
-            <p style="font-size:15px;line-height:1.5;color:oklch(47% 0.01 75);margin:0 0 10px">La casa principal del complejo, ideal para una estadía íntima</p>
-            <p class="house-meta"><strong style="font-weight:600">1</strong> dormitorio · <strong style="font-weight:600">1</strong> baño · <strong style="font-weight:600">2-3</strong> huéspedes</p>
-            <div style="display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap">
-              <span class="chip">WiFi</span>
-              <span class="chip">Cocina equipada</span>
-              <span class="chip">TV</span>
-            </div>
-            <a href="/pequena-eluney/" class="h-lift" style="display:block;text-align:center;font-size:14.5px;font-weight:600;color:white;background:oklch(48% 0.10 210);padding:13px 20px;border-radius:100px;transition:transform .2s ease">Ver Pequeña Eluney</a>
-          </div>
+    <section id="casas" class="scroll-target">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="label">01 — Las casas</span>
+          <div><h2 class="display">Elegí según cuántos vienen.</h2></div>
         </div>
-
-        <div class="h-card" style="background:oklch(100% 0 0 / 0.6);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid oklch(100% 0 0 / 0.75);border-radius:28px;overflow:hidden;box-shadow:0 18px 46px oklch(30% 0.02 75 / 0.12);transition:transform .3s ease,box-shadow .3s ease">
-          <div class="house-media">
-            <img class="fill" loading="lazy" decoding="async" src="/images/sm/gran-cover.webp" srcset="/images/sm/gran-cover.webp 600w, /images/gran-cover.webp 1280w" sizes="(min-width:769px) 540px, 92vw" alt="Foto de Gran Eluney">
-            <div style="position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px">
-              <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:oklch(28% 0.01 75);background:oklch(100% 0 0 / 0.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:7px 13px;border-radius:100px"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Hasta 5 personas</span>
-            </div>
-          </div>
-          <div class="house-body">
-            <div style="font-size:12px;font-weight:600;letter-spacing:.1em;color:oklch(55% 0.13 45);margin-bottom:6px">PLANTA BAJA</div>
-            <h3 style="font-family:'Sora',sans-serif;font-size:23px;font-weight:700;letter-spacing:-0.02em;margin:0 0 8px">Gran Eluney</h3>
-            <p style="font-size:15px;line-height:1.5;color:oklch(47% 0.01 75);margin:0 0 10px">Ambientes amplios, con living, comedor y cocina integrados</p>
-            <p class="house-meta"><strong style="font-weight:600">2</strong> dormitorios · <strong style="font-weight:600">1</strong> baño · <strong style="font-weight:600">5</strong> huéspedes</p>
-            <div style="display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap">
-              <span class="chip">WiFi</span>
-              <span class="chip">Patio amplio</span>
-              <span class="chip">TV</span>
-            </div>
-            <a href="/gran-eluney/" class="h-lift" style="display:block;text-align:center;font-size:14.5px;font-weight:600;color:white;background:oklch(55% 0.13 45);padding:13px 20px;border-radius:100px;transition:transform .2s ease">Ver Gran Eluney</a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <section style="padding:clamp(56px,8vw,96px) 24px;background:oklch(95% 0.014 70 / 0.7)">
-      <div style="max-width:1120px;margin:0 auto">
-        <div style="max-width:640px;margin:0 auto 28px;text-align:center">
-          <div style="font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:oklch(52% 0.07 145)">Servicios</div>
-          <h2 style="font-family:'Sora',sans-serif;font-size:clamp(26px,3.6vw,36px);font-weight:700;letter-spacing:-0.03em;margin:16px 0 14px">Todo resuelto antes de llegar</h2>
-          <p style="font-size:16.5px;line-height:1.6;color:oklch(45% 0.01 75);margin:0">Las casas se entregan listas para usar. Estos son los servicios incluidos en cada estadía.</p>
-        </div>
-        <div class="list-group cols-2 glass" style="max-width:900px;margin:0 auto">
-          <div class="list-row">
-            <div class="list-icon" style="background:oklch(93% 0.03 210);color:oklch(48% 0.10 210)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.5a16 16 0 0 1 20 0"></path><path d="M5.5 12.5a11 11 0 0 1 13 0"></path><path d="M9 16.5a6 6 0 0 1 6 0"></path><circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"></circle></svg></div>
-            <div><h3 class="list-title">WiFi en toda la casa</h3><p class="list-text">Conexión estable para trabajar o mirar series después de la excursión.</p></div>
-          </div>
-          <div class="list-row">
-            <div class="list-icon" style="background:oklch(94% 0.035 60);color:oklch(55% 0.13 45)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"></path><path d="M3 18h18"></path><path d="M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"></path></svg></div>
-            <div><h3 class="list-title">Ropa de cama incluida</h3><p class="list-text">Camas hechas con sábanas limpias y frazadas para el frío de la montaña.</p></div>
-          </div>
-          <div class="list-row">
-            <div class="list-icon" style="background:oklch(93% 0.03 210);color:oklch(48% 0.10 210)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="10" width="14" height="8" rx="2"></rect><path d="M3 10a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4"></path><path d="M20 12h1a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-1"></path></svg></div>
-            <div><h3 class="list-title">Cocina equipada</h3><p class="list-text">Vajilla, utensilios, heladera y todo lo necesario para cocinar sin llevar nada.</p></div>
-          </div>
-          <div class="list-row">
-            <div class="list-icon" style="background:oklch(94% 0.035 60);color:oklch(55% 0.13 45)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v16M9 4v16M14 4v16M19 4v16"></path><path d="M4 9h15M4 15h15"></path></svg></div>
-            <div><h3 class="list-title">Calefacción</h3><p class="list-text">La casa siempre templada, incluso en los días de nieve.</p></div>
-          </div>
-          <div class="list-row">
-            <div class="list-icon" style="background:oklch(93% 0.03 210);color:oklch(48% 0.10 210)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M9.5 16V8h3.2a2.4 2.4 0 0 1 0 4.8H9.5"></path></svg></div>
-            <div><h3 class="list-title">Estacionamiento propio</h3><p class="list-text">Lugar para dejar el auto dentro del terreno, con sector techado en Gran Eluney.</p></div>
-          </div>
-          <div class="list-row">
-            <div class="list-icon" style="background:oklch(93% 0.03 210);color:oklch(48% 0.10 210)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10z"></path><circle cx="12" cy="11" r="2.5"></circle></svg></div>
-            <div><h3 class="list-title">Ubicación a 5 minutos</h3><p class="list-text">Barrio tranquilo, cerca del Centro Cívico y de los accesos a las rutas.</p></div>
-          </div>
-          <div class="list-row">
-            <div class="list-icon" style="background:oklch(93% 0.04 150);color:oklch(52% 0.13 150)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5A8.5 8.5 0 0 1 8.4 19L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg></div>
-            <div><h3 class="list-title">Atención directa</h3><p class="list-text">Nos escribís por WhatsApp y te respondemos nosotros, sin intermediarios.</p></div>
-          </div>
-
+        <div class="houses">
+          <a class="house rv" href="/gran-eluney/">
+            <div class="ph rv-img"><img data-parallax="-0.08" loading="lazy" decoding="async" src="/images/sm/gran-07.webp" srcset="/images/sm/gran-07.webp 600w, /images/gran-07.webp 1600w" sizes="(min-width:900px) 58vw, 100vw" alt="Living de Gran Eluney con sillones y TV"></div>
+            <div class="house-row"><h3 class="display">Gran Eluney</h3><span class="arrow">→</span></div>
+            <div class="specs"><span>Hasta 5 personas</span><span>2 dormitorios</span><span>Patio y quincho</span></div>
+            <p>Planta baja con living, comedor y cocina integrados. Ambientes amplios para grupos y familias.</p>
+          </a>
+          <a class="house rv" href="/pequena-eluney/">
+            <div class="ph rv-img"><img data-parallax="-0.08" loading="lazy" decoding="async" src="/images/sm/pequena-cover.webp" srcset="/images/sm/pequena-cover.webp 600w, /images/pequena-cover.webp 1600w" sizes="(min-width:900px) 42vw, 100vw" alt="Frente de Pequeña Eluney con jardín y estacionamiento"></div>
+            <div class="house-row"><h3 class="display">Pequeña Eluney</h3><span class="arrow">→</span></div>
+            <div class="specs"><span>2–3 personas</span><span>1 dormitorio</span><span>Casa principal</span></div>
+            <p>La casa principal del complejo, ideal para una estadía íntima en pareja o con un hijo.</p>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="grid-split" style="max-width:1120px;margin:0 auto;padding:clamp(64px,10vw,110px) 24px">
-      <div>
-        <div style="font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:oklch(48% 0.10 210)">EL ALMA DE LA CASA</div>
-        <h2 style="font-family:'Sora',sans-serif;font-size:clamp(28px,3.8vw,38px);font-weight:700;letter-spacing:-0.03em;margin:16px 0 18px">Eluney</h2>
-        <p style="font-size:16.5px;line-height:1.7;color:oklch(45% 0.01 75);margin:0 0 14px">El nombre de la casa es un homenaje a Eluney, nuestra perra: amigable, juguetona y con una energía que no se cansa nunca. Le encanta jugar a la pelota, corretear por el jardín y salir a la nieve en invierno — es la mejor compañera, siempre lista para saludar y jugar.</p>
-        <p style="font-size:15px;line-height:1.6;color:oklch(52% 0.01 75);margin:0">Es probable que te la encuentres paseando por el patio durante tu estadía.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div style="aspect-ratio:1;border-radius:18px;overflow:hidden"><img class="fill" loading="lazy" decoding="async" src="/images/sm/eluney-1.webp" alt="Eluney en la nieve"></div>
-        <div style="aspect-ratio:1;border-radius:18px;overflow:hidden"><img class="fill" loading="lazy" decoding="async" src="/images/sm/eluney-2.webp" alt="Eluney jugando"></div>
-        <div style="aspect-ratio:1;border-radius:18px;overflow:hidden"><img class="fill" loading="lazy" decoding="async" src="/images/sm/eluney-3.webp" alt="Eluney con la pelota"></div>
-        <div style="aspect-ratio:1;border-radius:18px;overflow:hidden"><img class="fill" loading="lazy" decoding="async" src="/images/sm/eluney-4.webp" alt="Eluney en el jardín"></div>
-      </div>
-    </section>
-
-    <section style="padding:0 0 clamp(64px,10vw,110px)">
-      <div style="max-width:760px;margin:0 auto 28px;padding:0 24px;text-align:center">
-        <h2 style="font-family:'Sora',sans-serif;font-size:clamp(26px,3.6vw,36px);font-weight:700;letter-spacing:-0.03em;margin:0 0 12px">Todas las estaciones, mismo paisaje</h2>
-        <p style="color:oklch(47% 0.01 75);font-size:16.5px;line-height:1.6;margin:0">Nieve en invierno, verde y sol en verano. Así se vive la casa durante todo el año.</p>
-      </div>
-      <div class="marquee-wrap" style="overflow:hidden">
-        <div id="marquee-a" class="marquee-row" style="display:flex;gap:14px;width:max-content;animation:marquee 34s linear infinite;margin-bottom:14px"><!--build:marquee-a-->
-<div class="marquee-tile"><img class="fill" loading="lazy" decoding="async" src="/images/sm/shared-01.webp" alt="Lirios en el jardín de Casa Eluney"></div><div class="marquee-tile"><img class="fill" loading="lazy" decoding="async" src="/images/sm/shared-02.webp" alt="Cantero con flores en el patio de Casa Eluney"></div><div class="marquee-tile"><img class="fill" loading="lazy" decoding="async" src="/images/sm/shared-03.webp" alt="Plantas y árboles del jardín de Casa Eluney"></div><div class="marquee-tile"><img class="fill" loading="lazy" decoding="async" src="/images/sm/shared-04.webp" alt="Casa Eluney con jardín y rosas"></div><div class="marquee-tile"><img class="fill" loading="lazy" decoding="async" src="/images/sm/shared-05.webp" alt="Macetas con flores en el jardín de Casa Eluney"></div><div class="marquee-tile"><img class="fill" loading="lazy" decoding="async" src="/images/sm/shared-06.webp" alt="Cantero con flores junto a la casa"></div>
-<!--/build:marquee-a--></div>
-        <div id="marquee-b" class="marquee-row" style="display:flex;gap:14px;width:max-content;margin-left:-80px;animation:marquee 34s linear infinite reverse"><!--build:marquee-b-->
-<div class="marquee-tile"><img class="fill" loading="lazy" decoding="async" src="/images/sm/shared-07.webp" alt="Patio con sillones en el jardín de Casa Eluney"></div><div class="marquee-tile"><img class="fill" loading="lazy" decoding="async" src="/images/sm/shared-08.webp" alt="Jardín con sillones exteriores en Casa Eluney"></div><div class="marquee-tile"><img class="fill" loading="lazy" decoding="async" src="/images/sm/shared-09.webp" alt="Frente de Pequeña Eluney con jardín y estacionamiento"></div><div class="marquee-tile"><img class="fill" loading="lazy" decoding="async" src="/images/sm/shared-10.webp" alt="Flores junto al cerco del jardín de Casa Eluney"></div><div class="marquee-tile"><img class="fill" loading="lazy" decoding="async" src="/images/sm/shared-11.webp" alt="Maceta con flores en el jardín de Casa Eluney"></div><div class="marquee-tile"><img class="fill" loading="lazy" decoding="async" src="/images/sm/snow.webp" alt="Eluney, la perra de la casa, en la nieve"></div>
-<!--/build:marquee-b--></div>
-      </div>
-    </section>
-
-    <section id="ubicacion" class="scroll-target" style="padding:clamp(56px,8vw,96px) 24px;background:oklch(95% 0.014 70 / 0.7)">
-      <div class="grid-split" style="max-width:1120px;margin:0 auto">
-        <div>
-          <h2 style="font-family:'Sora',sans-serif;font-size:clamp(26px,3.6vw,36px);font-weight:700;letter-spacing:-0.03em;margin:0 0 16px">Dónde estamos</h2>
-          <p style="font-size:16.5px;line-height:1.7;color:oklch(45% 0.01 75);margin:0 0 22px">Tronador 2084, Barrio La Cumbre, San Carlos de Bariloche. A menos de 5 minutos del Centro Cívico y muy cerca de los accesos a las rutas de excursión.</p>
-          <a href="https://wa.me/5492944581980?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20en%20Bariloche." class="wa-link" target="_blank" rel="noopener" style="font-size:14.5px;font-weight:600;color:oklch(48% 0.10 210)">Preguntar por la ubicación →</a>
+    <section class="surface">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="label">02 — Incluido</span>
+          <div><h2 class="display">Llegás y ya está todo.</h2><p class="sec-sub">Las casas se entregan listas para usar.</p></div>
         </div>
-        <div>
-          <div class="map-frame">
-            <iframe id="home-map" title="Mapa de la ubicación de Casa Eluney en Bariloche" loading="lazy" src="https://maps.google.com/maps?q=Tronador+2084,+Barrio+La+Cumbre,+San+Carlos+de+Bariloche&amp;output=embed" style="width:100%;height:100%;border:0;display:block"></iframe>
-          </div>
+        <div class="amen-grid rv">
+          <div class="amen-item"><small>01</small><h3>Ropa de cama</h3><p>Camas hechas con sábanas limpias y frazadas para el frío de la montaña.</p></div>
+          <div class="amen-item"><small>02</small><h3>Calefacción</h3><p>La casa siempre templada, incluso en los días de nieve.</p></div>
+          <div class="amen-item"><small>03</small><h3>Cocina equipada</h3><p>Vajilla, utensilios, heladera y todo lo necesario para cocinar sin llevar nada.</p></div>
+          <div class="amen-item"><small>04</small><h3>WiFi en toda la casa</h3><p>Conexión estable para trabajar o mirar series después de la excursión.</p></div>
+          <div class="amen-item"><small>05</small><h3>Estacionamiento</h3><p>Lugar para el auto dentro del terreno, con sector techado en Gran Eluney.</p></div>
+          <div class="amen-item"><small>06</small><h3>Atención directa</h3><p>Nos escribís por WhatsApp y te respondemos nosotros, sin intermediarios.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="actividades" class="scroll-target" style="max-width:1120px;margin:0 auto;padding:clamp(64px,10vw,110px) 24px">
-      <div style="max-width:640px;margin:0 auto 28px;text-align:center">
-        <h2 style="font-family:'Sora',sans-serif;font-size:clamp(26px,3.6vw,36px);font-weight:700;letter-spacing:-0.03em;margin:0 0 12px">Actividades cerca de Bariloche</h2>
-        <p style="color:oklch(47% 0.01 75);font-size:16.5px;line-height:1.6;margin:0">Lagos, montañas y caminatas a un paso del complejo. Todo lo que hace de Bariloche un destino para todo el año.</p>
-      </div>
-      <div class="carousel" role="list">
-
-        <div class="activity" role="listitem">
-          <img class="fill" loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Base_del_Cerro_Catedral_en_Bariloche._%28Patagonia_Argentina%29_20.JPG?width=500" srcset="https://commons.wikimedia.org/wiki/Special:FilePath/Base_del_Cerro_Catedral_en_Bariloche._%28Patagonia_Argentina%29_20.JPG?width=500 500w, https://commons.wikimedia.org/wiki/Special:FilePath/Base_del_Cerro_Catedral_en_Bariloche._%28Patagonia_Argentina%29_20.JPG?width=960 960w" sizes="(min-width:900px) 260px, 78vw" alt="Cerro Catedral">
-          <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,oklch(18% 0.02 250 / 0.72),transparent 58%);padding:14px">
-            <div style="padding:8px">
-              <h3 style="font-family:'Sora',sans-serif;color:white;font-size:18px;font-weight:600;letter-spacing:-0.01em;margin:0 0 6px">Cerro Catedral</h3>
-              <p style="color:oklch(97% 0.005 250 / 0.9);font-size:13.5px;line-height:1.5;margin:0">El centro de esquí y snowboard más grande de Sudamérica, con vistas a toda la cordillera.</p>
-            </div>
-          </div>
+    <section id="eluney" class="eluney scroll-target">
+      <div class="drift" aria-hidden="true"><span data-drift>Eluney · Eluney · Eluney · Eluney · Eluney · Eluney</span></div>
+      <div class="wrap eluney-grid">
+        <div class="eluney-text">
+          <span class="label">03 — El alma de la casa</span>
+          <h2 class="display">Te presentamos a <em>Eluney.</em></h2>
+          <p class="lead">El nombre de la casa es un homenaje a nuestra perra: amigable, juguetona y con una energía que no se cansa nunca. Le encanta jugar a la pelota, corretear por el jardín y salir a la nieve en invierno.</p>
+          <p class="muted">Es probable que te la encuentres paseando por el patio durante tu estadía.</p>
         </div>
-
-        <div class="activity" role="listitem">
-          <img class="fill" loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago_Nahuel_Huapi.jpg?width=500" srcset="https://commons.wikimedia.org/wiki/Special:FilePath/Lago_Nahuel_Huapi.jpg?width=500 500w, https://commons.wikimedia.org/wiki/Special:FilePath/Lago_Nahuel_Huapi.jpg?width=960 960w" sizes="(min-width:900px) 260px, 78vw" alt="Lago Nahuel Huapi">
-          <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,oklch(18% 0.02 250 / 0.72),transparent 58%);padding:14px">
-            <div style="padding:8px">
-              <h3 style="font-family:'Sora',sans-serif;color:white;font-size:18px;font-weight:600;letter-spacing:-0.01em;margin:0 0 6px">Lago Nahuel Huapi</h3>
-              <p style="color:oklch(97% 0.005 250 / 0.9);font-size:13.5px;line-height:1.5;margin:0">Playas, kayak y paseos en catamarán en un lago de origen glaciar rodeado de montañas.</p>
-            </div>
-          </div>
+        <div class="eluney-photos">
+          <figure class="rv-img"><img data-parallax="-0.06" loading="lazy" decoding="async" src="/images/sm/eluney-1.webp" srcset="/images/sm/eluney-1.webp 600w, /images/eluney-1.webp 720w" sizes="(min-width:900px) 30vw, 60vw" alt="Eluney en la nieve"><figcaption>En la nieve</figcaption></figure>
+          <figure class="rv-img"><img data-parallax="-0.06" loading="lazy" decoding="async" src="/images/sm/eluney-2.webp" srcset="/images/sm/eluney-2.webp 600w, /images/eluney-2.webp 720w" sizes="(min-width:900px) 30vw, 60vw" alt="Eluney jugando"><figcaption>Jugando</figcaption></figure>
+          <figure class="rv-img"><img data-parallax="-0.06" loading="lazy" decoding="async" src="/images/sm/eluney-3.webp" srcset="/images/sm/eluney-3.webp 600w, /images/eluney-3.webp 960w" sizes="(min-width:900px) 30vw, 60vw" alt="Eluney con la pelota"><figcaption>Con su pelota</figcaption></figure>
+          <figure class="rv-img"><img data-parallax="-0.06" loading="lazy" decoding="async" src="/images/sm/eluney-4.webp" srcset="/images/sm/eluney-4.webp 600w, /images/eluney-4.webp 720w" sizes="(min-width:900px) 30vw, 60vw" alt="Eluney en el jardín"><figcaption>En el jardín</figcaption></figure>
         </div>
-
-        <div class="activity" role="listitem">
-          <img class="fill" loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cerro_otto_teleferico.jpg?width=500" srcset="https://commons.wikimedia.org/wiki/Special:FilePath/Cerro_otto_teleferico.jpg?width=500 500w, https://commons.wikimedia.org/wiki/Special:FilePath/Cerro_otto_teleferico.jpg?width=960 960w" sizes="(min-width:900px) 260px, 78vw" alt="Cerro Otto">
-          <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,oklch(18% 0.02 250 / 0.72),transparent 58%);padding:14px">
-            <div style="padding:8px">
-              <h3 style="font-family:'Sora',sans-serif;color:white;font-size:18px;font-weight:600;letter-spacing:-0.01em;margin:0 0 6px">Cerro Otto</h3>
-              <p style="color:oklch(97% 0.005 250 / 0.9);font-size:13.5px;line-height:1.5;margin:0">Teleférico con vistas panorámicas a lagos y montañas, ideal para una tarde de paseo.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="activity" role="listitem">
-          <img class="fill" loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bariloche-_Argentina2.jpg?width=500" srcset="https://commons.wikimedia.org/wiki/Special:FilePath/Bariloche-_Argentina2.jpg?width=500 500w, https://commons.wikimedia.org/wiki/Special:FilePath/Bariloche-_Argentina2.jpg?width=960 960w" sizes="(min-width:900px) 260px, 78vw" alt="Circuito Chico">
-          <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,oklch(18% 0.02 250 / 0.72),transparent 58%);padding:14px">
-            <div style="padding:8px">
-              <h3 style="font-family:'Sora',sans-serif;color:white;font-size:18px;font-weight:600;letter-spacing:-0.01em;margin:0 0 6px">Circuito Chico</h3>
-              <p style="color:oklch(97% 0.005 250 / 0.9);font-size:13.5px;line-height:1.5;margin:0">Bosques, miradores y caminatas junto al lago — el paseo más clásico de Bariloche.</p>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
 
-    <div id="resenas" class="scroll-target" style="padding-bottom:clamp(64px,10vw,110px)"><!--build:reviews-->
+    <section id="fotos" class="scroll-target">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="label">04 — El lugar</span>
+          <div><h2 class="display">Todas las estaciones, mismo jardín.</h2><p class="sec-sub">Nieve en invierno, verde y flores en verano.</p></div>
+        </div>
+        <div class="photo-grid"><!--build:garden-->
 
-    <section class="reviews" style="padding:clamp(56px,8vw,88px) 0 0">
-      <div style="max-width:1120px;margin:0 auto 22px;padding:0 24px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
-        <h2 style="font-family:'Sora',sans-serif;font-size:clamp(24px,3.2vw,32px);font-weight:700;letter-spacing:-0.03em;margin:0">Lo que dicen nuestros huéspedes</h2>
-        <a href="https://www.booking.com/hotel/ar/eluney-casa-en-bariloche.es.html#tab-reviews" target="_blank" rel="noopener" style="font-size:13.5px;font-weight:600;color:oklch(48% 0.10 210)">Ver todas en Booking.com →</a>
+        <figure class="grid-photo rv-img"><img loading="lazy" decoding="async" src="/images/sm/shared-04.webp" srcset="/images/sm/shared-04.webp 600w, /images/shared-04.webp 1600w" sizes="(min-width:900px) 33vw, 50vw" alt="Casa Eluney con jardín y rosas"></figure>
+        <figure class="grid-photo rv-img"><img loading="lazy" decoding="async" src="/images/sm/snow.webp" srcset="/images/sm/snow.webp 600w, /images/snow.jpeg 1600w" sizes="(min-width:900px) 33vw, 50vw" alt="Eluney, la perra de la casa, en la nieve"></figure>
+        <figure class="grid-photo rv-img"><img loading="lazy" decoding="async" src="/images/sm/shared-07.webp" srcset="/images/sm/shared-07.webp 600w, /images/shared-07.webp 1600w" sizes="(min-width:900px) 33vw, 50vw" alt="Patio con sillones en el jardín de Casa Eluney"></figure>
+        <figure class="grid-photo rv-img"><img loading="lazy" decoding="async" src="/images/sm/shared-01.webp" srcset="/images/sm/shared-01.webp 600w, /images/shared-01.webp 1600w" sizes="(min-width:900px) 33vw, 50vw" alt="Lirios en el jardín de Casa Eluney"></figure>
+        <figure class="grid-photo rv-img"><img loading="lazy" decoding="async" src="/images/sm/shared-08.webp" srcset="/images/sm/shared-08.webp 600w, /images/shared-08.webp 1600w" sizes="(min-width:900px) 33vw, 50vw" alt="Jardín con sillones exteriores en Casa Eluney"></figure>
+        <figure class="grid-photo rv-img"><img loading="lazy" decoding="async" src="/images/sm/shared-02.webp" srcset="/images/sm/shared-02.webp 600w, /images/shared-02.webp 1600w" sizes="(min-width:900px) 33vw, 50vw" alt="Cantero con flores en el patio de Casa Eluney"></figure>
+        <figure class="grid-photo rv-img"><img loading="lazy" decoding="async" src="/images/sm/shared-05.webp" srcset="/images/sm/shared-05.webp 600w, /images/shared-05.webp 1600w" sizes="(min-width:900px) 33vw, 50vw" alt="Macetas con flores en el jardín de Casa Eluney"></figure>
+        <figure class="grid-photo rv-img"><img loading="lazy" decoding="async" src="/images/sm/shared-03.webp" srcset="/images/sm/shared-03.webp 600w, /images/shared-03.webp 1600w" sizes="(min-width:900px) 33vw, 50vw" alt="Plantas y árboles del jardín de Casa Eluney"></figure>
+<!--/build:garden-->
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-label="Bariloche">
+      <div class="band-bg" data-parallax="0.25"><img src="/images/bariloche/centro-civico.webp" alt="Catedral de Bariloche frente al lago Nahuel Huapi" loading="lazy" decoding="async"></div>
+      <div class="wrap band-inner rv">
+        <p class="display band-title">Lagos, bosques y cerros<br><em>a minutos de casa.</em></p>
+      </div>
+    </section>
+
+    <section id="actividades" class="activities scroll-target">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="label">05 — Bariloche</span>
+          <div><h2 class="display">Qué hacer cerca.</h2><p class="sec-sub">Un destino para todo el año: esquí en invierno, lagos y trekking en verano.</p></div>
+        </div>
+      </div>
+      <div class="stack"><!--build:activities-->
+
+        <article class="stack-card" style="--i:0">
+          <div class="stack-inner">
+            <img src="/images/bariloche/centro-civico.webp" alt="Catedral de Bariloche frente al lago Nahuel Huapi" loading="lazy" decoding="async">
+            <div class="stack-text">
+              <span class="label">01 / 04</span>
+              <h3 class="display">Centro Cívico</h3>
+              <p>La Catedral, la costanera y el lago Nahuel Huapi, a menos de cinco minutos de la casa.</p>
+            </div>
+          </div>
+        </article>
+        <article class="stack-card" style="--i:1">
+          <div class="stack-inner">
+            <img src="/images/bariloche/llao-llao.webp" alt="Hotel Llao Llao con el Cerro López de fondo" loading="lazy" decoding="async">
+            <div class="stack-text">
+              <span class="label">02 / 04</span>
+              <h3 class="display">Circuito Chico</h3>
+              <p>Bosques, miradores y el Hotel Llao Llao: el paseo más clásico de Bariloche.</p>
+            </div>
+          </div>
+        </article>
+        <article class="stack-card" style="--i:2">
+          <div class="stack-inner">
+            <img src="/images/bariloche/cerro-catedral.webp" alt="Cumbre nevada del Cerro Catedral con vista a los lagos" loading="lazy" decoding="async">
+            <div class="stack-text">
+              <span class="label">03 / 04</span>
+              <h3 class="display">Cerro Catedral</h3>
+              <p>El centro de esquí más grande de Sudamérica. En verano, trekking con vista a toda la cordillera.</p>
+            </div>
+          </div>
+        </article>
+        <article class="stack-card" style="--i:3">
+          <div class="stack-inner">
+            <img src="/images/bariloche/refugio-frey.webp" alt="Refugio Frey junto a las agujas de granito" loading="lazy" decoding="async">
+            <div class="stack-text">
+              <span class="label">04 / 04</span>
+              <h3 class="display">Refugio Frey</h3>
+              <p>Una caminata de día entre lengas hasta las agujas de granito y la laguna Toncek.</p>
+            </div>
+          </div>
+        </article>
+<!--/build:activities-->
+      </div>
+    </section>
+
+    <div id="resenas" class="scroll-target"><!--build:reviews-->
+
+    <section class="reviews">
+      <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label">06 — Huéspedes</span>
+        <div><h2 class="display">Lo que dicen quienes ya vinieron.</h2></div>
+      </div>
+        <div class="reviews-summary rv">
+          <span class="score-big">9,7</span>
+          <span class="muted">Promedio de 10 reseñas reales<br>de Booking.com</span>
+          <a class="link-arrow" href="https://www.booking.com/hotel/ar/eluney-casa-en-bariloche.es.html#tab-reviews" target="_blank" rel="noopener">Ver todas en Booking <span class="arrow">→</span></a>
+        </div>
       </div>
       <div class="reviews-wrap">
         <div class="reviews-track">
-        <figure class="review-card glass">
-          <div style="display:flex;gap:10px;align-items:center">
-            <div class="review-score" style="background:oklch(48% 0.10 210)" aria-label="Puntuación 10 de 10">10</div>
-            <strong class="review-title">EXCELENTE CASA</strong>
-          </div>
-          <blockquote>La casa es muy cómoda, sus camas, tiene de todo para cocinar, muy limpia, pero por sobre todo la atención de su anfitriona es espectacular... SUPER RECOMENDABLE</blockquote>
-          <figcaption>Huésped en Booking.com</figcaption>
-        </figure>
-        <figure class="review-card glass">
-          <div style="display:flex;gap:10px;align-items:center">
-            <div class="review-score" style="background:oklch(48% 0.10 210)" aria-label="Puntuación 10 de 10">10</div>
-            <strong class="review-title">Un lugar amplio, cómodo y limpio!</strong>
-          </div>
-          <blockquote>Muy cómodo y bien calefaccionado!, además de estar todo muy limpio, tiene buen espacio y es muy linda la casa. En la noche es muy tranquilo para descansar. Además Andrea es muy agradable y dispuesta a ayudar, esperamos volver a Bariloche y a este lugar!</blockquote>
-          <figcaption>Huésped en Booking.com</figcaption>
-        </figure>
-        <figure class="review-card glass">
-          <div style="display:flex;gap:10px;align-items:center">
-            <div class="review-score" style="background:oklch(48% 0.10 210)" aria-label="Puntuación 10 de 10">10</div>
-            <strong class="review-title">Excepcional</strong>
-          </div>
-          <blockquote>La verdad todo excelente cómodo y muy buena atención de Andrea la dueña y su madre unas genias</blockquote>
-          <figcaption>Huésped en Booking.com</figcaption>
-        </figure>
-        <figure class="review-card glass">
-          <div style="display:flex;gap:10px;align-items:center">
-            <div class="review-score" style="background:oklch(48% 0.10 210)" aria-label="Puntuación 10 de 10">10</div>
-            <strong class="review-title">Excelente estadía!</strong>
-          </div>
-          <blockquote>Súper cómoda, muy amplia todo lo que necesitas lo tienen a disposición, la dueña una maravilla de persona!!! Súper recomendable!!!</blockquote>
-          <figcaption>Huésped en Booking.com</figcaption>
-        </figure>
-        <figure class="review-card glass">
-          <div style="display:flex;gap:10px;align-items:center">
-            <div class="review-score" style="background:oklch(48% 0.10 210)" aria-label="Puntuación 10 de 10">10</div>
-            <strong class="review-title">Excepcional</strong>
-          </div>
-          <blockquote>Las instalaciones y la amabilidad del personal es realmente increíble. Siempre atentos y serviciales. Recomiendo totalmente.</blockquote>
-          <figcaption>Huésped en Booking.com</figcaption>
-        </figure>
-        <figure class="review-card glass">
-          <div style="display:flex;gap:10px;align-items:center">
-            <div class="review-score" style="background:oklch(48% 0.10 210)" aria-label="Puntuación 10 de 10">10</div>
-            <strong class="review-title">Excepcional</strong>
-          </div>
-          <blockquote>Super cómodo, muy limpio! Andrea la dueña una genia total!!</blockquote>
-          <figcaption>Huésped en Booking.com</figcaption>
-        </figure>
-        <figure class="review-card glass">
-          <div style="display:flex;gap:10px;align-items:center">
-            <div class="review-score" style="background:oklch(48% 0.10 210)" aria-label="Puntuación 9,0 de 10">9,0</div>
-            <strong class="review-title">Hermosa y amplia Casa</strong>
-          </div>
-          <blockquote>La casa es muy amplia y con muchas comodidades. Estuvimos 5 días alojados ahí super comodos. Andrea es una genia total, y su familia tambien gente muy amable, con gran respecto y predisposicion. Super recomendable.</blockquote>
-          <figcaption>Huésped en Booking.com</figcaption>
-        </figure>
-        <figure class="review-card glass">
-          <div style="display:flex;gap:10px;align-items:center">
-            <div class="review-score" style="background:oklch(48% 0.10 210)" aria-label="Puntuación 10 de 10">10</div>
-            <strong class="review-title">Excepcional</strong>
-          </div>
-          <blockquote>Todo en si muy lindo. Nos sentimos como en casa. La verdad que sin dudas lo volveriamos a alquilar.</blockquote>
-          <figcaption>Huésped en Booking.com</figcaption>
-        </figure>
-        <figure class="review-card glass">
-          <div style="display:flex;gap:10px;align-items:center">
-            <div class="review-score" style="background:oklch(48% 0.10 210)" aria-label="Puntuación 10 de 10">10</div>
-            <strong class="review-title">Excepcional</strong>
-          </div>
-          <blockquote>Excelente ubicación, cómodo y agradable. La atención encantadora</blockquote>
-          <figcaption>Huésped en Booking.com</figcaption>
-        </figure>
-        <figure class="review-card glass">
-          <div style="display:flex;gap:10px;align-items:center">
-            <div class="review-score" style="background:oklch(48% 0.10 210)" aria-label="Puntuación 8,0 de 10">8,0</div>
-            <strong class="review-title">Muy bien</strong>
-          </div>
-          <blockquote>Muy buena ubicación, la casa súper amplia y cómoda, y las anfitrionas Andrea, Herna y obvio eluney super amables!</blockquote>
-          <figcaption>Huésped en Booking.com</figcaption>
-        </figure></div>
+          <figure class="review-card">
+            <div class="review-top"><span class="review-score" aria-label="Puntuación 10 de 10">10</span><strong class="review-title">EXCELENTE CASA</strong></div>
+            <blockquote>“La casa es muy cómoda, sus camas, tiene de todo para cocinar, muy limpia, pero por sobre todo la atención de su anfitriona es espectacular... SUPER RECOMENDABLE”</blockquote>
+            <figcaption>Huésped en Booking.com</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-top"><span class="review-score" aria-label="Puntuación 10 de 10">10</span><strong class="review-title">Un lugar amplio, cómodo y limpio!</strong></div>
+            <blockquote>“Muy cómodo y bien calefaccionado!, además de estar todo muy limpio, tiene buen espacio y es muy linda la casa. En la noche es muy tranquilo para descansar. Además Andrea es muy agradable y dispuesta a ayudar, esperamos volver a Bariloche y a este lugar!”</blockquote>
+            <figcaption>Huésped en Booking.com</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-top"><span class="review-score" aria-label="Puntuación 10 de 10">10</span><strong class="review-title">Excepcional</strong></div>
+            <blockquote>“La verdad todo excelente cómodo y muy buena atención de Andrea la dueña y su madre unas genias”</blockquote>
+            <figcaption>Huésped en Booking.com</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-top"><span class="review-score" aria-label="Puntuación 10 de 10">10</span><strong class="review-title">Excelente estadía!</strong></div>
+            <blockquote>“Súper cómoda, muy amplia todo lo que necesitas lo tienen a disposición, la dueña una maravilla de persona!!! Súper recomendable!!!”</blockquote>
+            <figcaption>Huésped en Booking.com</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-top"><span class="review-score" aria-label="Puntuación 10 de 10">10</span><strong class="review-title">Excepcional</strong></div>
+            <blockquote>“Las instalaciones y la amabilidad del personal es realmente increíble. Siempre atentos y serviciales. Recomiendo totalmente.”</blockquote>
+            <figcaption>Huésped en Booking.com</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-top"><span class="review-score" aria-label="Puntuación 10 de 10">10</span><strong class="review-title">Excepcional</strong></div>
+            <blockquote>“Super cómodo, muy limpio! Andrea la dueña una genia total!!”</blockquote>
+            <figcaption>Huésped en Booking.com</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-top"><span class="review-score" aria-label="Puntuación 9,0 de 10">9,0</span><strong class="review-title">Hermosa y amplia Casa</strong></div>
+            <blockquote>“La casa es muy amplia y con muchas comodidades. Estuvimos 5 días alojados ahí super comodos. Andrea es una genia total, y su familia tambien gente muy amable, con gran respecto y predisposicion. Super recomendable.”</blockquote>
+            <figcaption>Huésped en Booking.com</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-top"><span class="review-score" aria-label="Puntuación 10 de 10">10</span><strong class="review-title">Excepcional</strong></div>
+            <blockquote>“Todo en si muy lindo. Nos sentimos como en casa. La verdad que sin dudas lo volveriamos a alquilar.”</blockquote>
+            <figcaption>Huésped en Booking.com</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-top"><span class="review-score" aria-label="Puntuación 10 de 10">10</span><strong class="review-title">Excepcional</strong></div>
+            <blockquote>“Excelente ubicación, cómodo y agradable. La atención encantadora”</blockquote>
+            <figcaption>Huésped en Booking.com</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-top"><span class="review-score" aria-label="Puntuación 8,0 de 10">8,0</span><strong class="review-title">Muy bien</strong></div>
+            <blockquote>“Muy buena ubicación, la casa súper amplia y cómoda, y las anfitrionas Andrea, Herna y obvio eluney super amables!”</blockquote>
+            <figcaption>Huésped en Booking.com</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 <!--/build:reviews--></div>
 
-    <section id="contacto" style="padding:0 24px clamp(72px,10vw,120px)">
-      <div style="max-width:860px;margin:0 auto;text-align:center;padding:clamp(32px,5vw,72px) clamp(20px,5vw,32px);background:oklch(100% 0 0 / 0.6);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid oklch(100% 0 0 / 0.75);border-radius:32px;box-shadow:0 24px 60px oklch(30% 0.02 75 / 0.14)">
-        <div style="font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:oklch(48% 0.10 210);margin-bottom:14px">CONTACTO</div>
-        <h2 style="font-family:'Sora',sans-serif;font-size:clamp(26px,3.6vw,38px);font-weight:700;letter-spacing:-0.03em;margin:0 0 14px">¿Consultamos tu estadía?</h2>
-        <p style="font-size:16.5px;line-height:1.6;color:oklch(45% 0.01 75);margin:0 auto 32px;max-width:520px">Escribinos por WhatsApp o seguinos en Instagram para ver más fotos del complejo.</p>
-        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-          <a href="https://wa.me/5492944581980?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20en%20Bariloche." class="wa-link h-lift" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;background:oklch(56% 0.14 150);color:white;padding:15px 30px;border-radius:100px;transition:transform .2s ease">WhatsApp</a>
-          <a href="https://www.instagram.com/alquiler.bariloche.eluney?igsh=MTYwdDgweTUzbW9sdg==" class="ig-link h-lift" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;background:oklch(24% 0.01 75);color:white;padding:15px 30px;border-radius:100px;transition:transform .2s ease">Instagram</a>
+    <section id="ubicacion" class="surface scroll-target">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="label">07 — Ubicación</span>
+          <div><h2 class="display">Tronador 2084,<br>Barrio La Cumbre.</h2></div>
+        </div>
+        <div class="split">
+          <div class="rv">
+            <p class="lead">A menos de 5 minutos del Centro Cívico de San Carlos de Bariloche y muy cerca de los accesos a las rutas de excursión.</p>
+            <a class="link-arrow wa-link" href="https://wa.me/5492944581980?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20en%20Bariloche." target="_blank" rel="noopener">Preguntar cómo llegar <span class="arrow">→</span></a>
+          </div>
+          <div class="map rv"><iframe title="Mapa de la ubicación de Casa Eluney en Bariloche" loading="lazy" src="https://maps.google.com/maps?q=Tronador+2084,+Barrio+La+Cumbre,+San+Carlos+de+Bariloche&amp;output=embed"></iframe></div>
         </div>
       </div>
     </section>
 
+    <!--build:cta-->
+
+    <section id="contacto" class="cta">
+      <div class="band-bg" data-parallax="0.2"><img src="/images/bariloche/refugio-atardecer.webp" alt="Refugio de montaña al atardecer junto a una laguna" loading="lazy" decoding="async"></div>
+      <div class="wrap cta-inner rv">
+        <span class="label">Reservas</span>
+        <h2 class="display">¿Cuándo<br><em>venís?</em></h2>
+        <p>Escribinos por WhatsApp con las fechas y cuántos son, o seguinos en Instagram para ver más fotos.</p>
+        <div class="cta-row">
+          <a href="https://wa.me/5492944581980?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20en%20Bariloche." class="btn btn-light wa-link" target="_blank" rel="noopener">Escribir por WhatsApp <span class="arrow">→</span></a>
+          <a href="https://www.instagram.com/alquiler.bariloche.eluney?igsh=MTYwdDgweTUzbW9sdg==" class="btn btn-ghost ig-link" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+<!--/build:cta-->
+
   </main>
   <!--/build:main-->
 
-  <footer style="padding:36px 24px 44px">
-    <div style="max-width:1120px;margin:0 auto;padding:24px 28px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px;background:oklch(100% 0 0 / 0.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid oklch(100% 0 0 / 0.7);border-radius:24px">
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
       <div>
-        <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px;letter-spacing:-0.02em">Casa Eluney</div>
-        <p style="margin:6px 0 0;font-size:13.5px;line-height:1.5;color:oklch(50% 0.01 75)">Tronador 2084, Barrio La Cumbre<br>San Carlos de Bariloche, Río Negro</p>
+        <div class="brand">Casa Eluney</div>
+        <p>Tronador 2084, Barrio La Cumbre<br>San Carlos de Bariloche, Río Negro</p>
       </div>
       <nav aria-label="Pie de página" class="footer-links">
         <a href="/pequena-eluney/">Pequeña Eluney</a>
@@ -399,12 +347,12 @@
         <a href="https://wa.me/5492944581980?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20en%20Bariloche." class="wa-link" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://www.instagram.com/alquiler.bariloche.eluney?igsh=MTYwdDgweTUzbW9sdg==" class="ig-link" target="_blank" rel="noopener">Instagram</a>
       </nav>
-      <span style="font-size:13px;color:oklch(60% 0.01 75);flex-basis:100%">© 2026 Casa Eluney</span>
+      <span class="copy">© 2026 Casa Eluney</span>
     </div>
   </footer>
 
-  <a href="https://wa.me/5492944581980?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20en%20Bariloche." class="wa-link h-lift3 wa-float" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" style="position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:oklch(56% 0.14 150);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px oklch(30% 0.02 150 / 0.38);z-index:60;transition:transform .2s ease">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <a href="https://wa.me/5492944581980?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20en%20Bariloche." class="wa-link wa-float" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 
   <dialog id="lightbox" class="lightbox" aria-label="Fotos">
@@ -416,7 +364,7 @@
   </dialog>
 
 </div>
-<script src="/js/data.js?v=6"></script>
-<script src="/js/main.js?v=8"></script>
+<script src="/js/data.js?v=7"></script>
+<script src="/js/main.js?v=9"></script>
 </body>
 </html>

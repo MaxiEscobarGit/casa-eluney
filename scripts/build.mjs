@@ -28,9 +28,11 @@ const setLinks = (html, wa) => html
 // Home
 let home = read('index.html');
 home = fill(home, 'head', run('headHTML(null)'));
-home = fill(home, 'reviews', run("reviewsHTML('oklch(48% 0.10 210)')"));
-home = fill(home, 'marquee-a', run('marqueeHTML(MARQUEE_A)'));
-home = fill(home, 'marquee-b', run('marqueeHTML(MARQUEE_B)'));
+home = fill(home, 'reviews', run('reviewsHTML(6)'));
+home = fill(home, 'score', run('reviewsAverage()'));
+home = fill(home, 'garden', run('gardenHTML()'));
+home = fill(home, 'activities', run('activitiesHTML()'));
+home = fill(home, 'cta', run(`ctaHTML('¿Cuándo<br><em>venís?</em>', 'Escribinos por WhatsApp con las fechas y cuántos son, o seguinos en Instagram para ver más fotos.', HOME_WA)`));
 home = home.replace(/<body data-house="[^"]*">/, '<body data-house="">');
 home = setLinks(home, run('HOME_WA'));
 write('index.html', home);
@@ -72,7 +74,7 @@ ${Object.values(HOUSES).map((h) => `- [${h.name}](${SITE}${h.path}): ${plain(h.s
 - [Inicio](${SITE}/): presentación del complejo, servicios incluidos y fotos.
 - [Reseñas de huéspedes](${SITE}/#resenas): opiniones de Booking.com (puntuaciones de 8 a 10).
 - [Ubicación](${SITE}/#ubicacion): Tronador 2084, Barrio La Cumbre, San Carlos de Bariloche, Río Negro.
-- [Actividades cercanas](${SITE}/#actividades): Cerro Catedral, Lago Nahuel Huapi, Cerro Otto y Circuito Chico.
+- [Actividades cercanas](${SITE}/#actividades): ${run('ACTIVITIES').map((a) => a.name).join(', ')}.
 
 ## Contacto
 

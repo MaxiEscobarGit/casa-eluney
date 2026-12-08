@@ -19,22 +19,13 @@ function loopClone(track) {
     track.appendChild(copy);
   });
 }
-loopClone(document.getElementById('marquee-a'));
-loopClone(document.getElementById('marquee-b'));
 document.querySelectorAll('.reviews-track').forEach(loopClone);
 
 const navToggle = document.getElementById('nav-toggle');
 const navMobile = document.getElementById('nav-mobile');
 
-function positionMobileNav() {
-  navMobile.style.top = (document.querySelector('header').offsetHeight + 4) + 'px';
-}
-positionMobileNav();
-window.addEventListener('resize', positionMobileNav);
-
 navToggle.addEventListener('click', (e) => {
   e.stopPropagation();
-  positionMobileNav();
   const open = navMobile.classList.toggle('open');
   navToggle.setAttribute('aria-expanded', open);
 });
@@ -118,3 +109,95 @@ function tickReviews(now) {
   requestAnimationFrame(tickReviews);
 }
 requestAnimationFrame(tickReviews);
+
+
+// ───────── Efectos al scrollear ─────────
+// Un solo loop de requestAnimationFrame que se activa con el scroll; todo con transform/opacity.
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const header = document.getElementById('site-header');
+const hero = document.querySelector('.hero');
+
+// Apariciones (.rv: sube y aparece; .rv-img: la foto se destapa de abajo hacia arriba).
+const revealIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); }
+}), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('.rv, .rv-img').forEach((el) => (REDUCE ? el.classList.add('in') : revealIO.observe(el)));
+
+// Manifiesto: separa el texto en palabras para encenderlas de a una.
+const words = document.querySelector('[data-words]');
+if (words) {
+  words.innerHTML = words.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
+}
+const wordEls = words ? [...words.querySelectorAll('.w')] : [];
+
+const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
+const heroBg = document.querySelector('[data-hero]');
+const heroContent = document.querySelector('[data-hero-content]');
+const drift = document.querySelector('[data-drift]');
+const stackCards = [...document.querySelectorAll('.stack-card')];
+
+let lastY = window.scrollY;
+let ticking = false;
+
+function frame() {
+  ticking = false;
+  const y = window.scrollY;
+  const vh = window.innerHeight;
+
+  // Header: transparente sobre el hero, sólido después; se esconde al bajar y vuelve al subir.
+  const heroEnd = hero ? hero.offsetHeight - 80 : 0;
+  header.classList.toggle('solid', y > heroEnd);
+  const menuOpen = navMobile.classList.contains('open');
+  header.classList.toggle('hide', !menuOpen && y > heroEnd + 200 && y > lastY + 2);
+  if (y < lastY - 2) header.classList.remove('hide');
+  lastY = y;
+
+  if (REDUCE) return;
+
+  // Hero: la foto se acerca y baja más lento; el texto se va desvaneciendo.
+  if (heroBg && y < vh * 1.2) {
+    const p = Math.min(y / vh, 1);
+    heroBg.style.transform = `translate3d(0,${y * 0.35}px,0) scale(${1 + p * 0.12})`;
+    heroContent.style.transform = `translate3d(0,${y * 0.15}px,0)`;
+    heroContent.style.opacity = String(1 - p * 1.3);
+  }
+
+  // Parallax: cada elemento se mueve según su distancia al centro de la pantalla.
+  for (const el of parallaxEls) {
+    const r = el.parentElement.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 200) continue;
+    const offset = (r.top + r.height / 2 - vh / 2) * Number(el.dataset.parallax);
+    el.style.transform = `translate3d(0,${offset.toFixed(1)}px,0)`;
+  }
+
+  // Manifiesto: las palabras se encienden a medida que el párrafo sube.
+  if (wordEls.length) {
+    const r = words.getBoundingClientRect();
+    const p = Math.min(Math.max((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0), 1);
+    const lit = Math.round(p * wordEls.length);
+    wordEls.forEach((w, n) => w.classList.toggle('on', n < lit));
+  }
+
+  // "Eluney" gigante que se desliza de costado.
+  if (drift) {
+    const r = drift.parentElement.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < vh) drift.style.transform = `translate3d(${(r.top - vh) * 0.35}px,0,0)`;
+  }
+
+  // Actividades: cuando una tarjeta tapa a la anterior, la de atrás se achica y oscurece.
+  stackCards.forEach((card, n) => {
+    const next = stackCards[n + 1];
+    if (!next) return;
+    const p = Math.min(Math.max(1 - next.getBoundingClientRect().top / vh, 0), 1);
+    const inner = card.firstElementChild;
+    inner.style.transform = `scale(${1 - p * 0.08})`;
+    inner.style.setProperty('--dim', (p * 0.55).toFixed(3));
+  });
+}
+
+function requestFrame() {
+  if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+}
+window.addEventListener('scroll', requestFrame, { passive: true });
+window.addEventListener('resize', requestFrame);
+frame();
