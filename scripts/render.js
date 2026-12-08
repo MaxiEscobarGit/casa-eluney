@@ -13,6 +13,9 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 const pad = (n) => String(n).padStart(2, '0');
 
+// Foto de paisaje a pantalla completa: el celular baja la versión de 900px.
+const bgImg = (name, fallback = '') => `<img src="${BRC(name)}" srcset="${BRC_SRCSET(name)}" sizes="100vw" alt="${altFor(name, fallback)}" loading="lazy" decoding="async">`;
+
 // Encabezado de sección: número + etiqueta a la izquierda, título grande a la derecha.
 function secHead(n, label, title, extra = '') {
   return `
@@ -57,7 +60,7 @@ function reviewsHTML(n) {
 function bandHTML(img, title, text = '') {
   return `
     <section class="band" aria-label="${esc(title.replace(/<[^>]+>/g, ''))}">
-      <div class="band-bg" data-parallax="0.25"><img src="${BRC(img)}" alt="${altFor(img, '')}" loading="lazy" decoding="async"></div>
+      <div class="band-bg" data-parallax="0.25">${bgImg(img)}</div>
       <div class="wrap band-inner rv">
         <p class="display band-title">${title}</p>
         ${text ? `<p class="band-text">${text}</p>` : ''}
@@ -85,9 +88,9 @@ function gardenHTML() {
 // Actividades: tarjetas a pantalla completa que se apilan al scrollear.
 function activitiesHTML() {
   return ACTIVITIES.map((a, n) => `
-        <article class="stack-card" style="--i:${n}">
+        <article class="stack-card"${a.pos ? ` style="--pos:${a.pos}"` : ''}>
           <div class="stack-inner">
-            <img src="${BRC(a.img)}" alt="${altFor(a.img, a.name)}" loading="lazy" decoding="async">
+            ${bgImg(a.img, a.name)}
             <div class="stack-text">
               <span class="label">${pad(n + 1)} / ${pad(ACTIVITIES.length)}</span>
               <h3 class="display">${a.name}</h3>
@@ -148,7 +151,7 @@ function houseHTML(house) {
       </div>
     </section>
 
-    ${bandHTML('circuito-chico', 'A cinco minutos del centro,<br><em>a un paso de todo.</em>')}
+    ${bandHTML('lago-espejo', 'A cinco minutos del centro,<br><em>a un paso de todo.</em>')}
 
     <section id="ubicacion" class="scroll-target">
       <div class="wrap">${secHead(4, 'Ubicación', 'Tronador 2084,<br>Barrio La Cumbre.')}
@@ -194,7 +197,7 @@ function otherHouseHTML(house) {
 function ctaHTML(title, text, wa) {
   return `
     <section id="contacto" class="cta">
-      <div class="band-bg" data-parallax="0.2"><img src="${BRC('refugio-atardecer')}" alt="${altFor('refugio-atardecer', '')}" loading="lazy" decoding="async"></div>
+      <div class="band-bg" data-parallax="0.2">${bgImg('atardecer-lago')}</div>
       <div class="wrap cta-inner rv">
         <span class="label">Reservas</span>
         <h2 class="display">${title}</h2>
@@ -278,7 +281,7 @@ function headHTML(house) {
   const schema = house ? [lodgingSchema(), ...houseSchema(house)] : [lodgingSchema()];
   const preload = house
     ? `<link rel="preload" as="image" href="${house.heroImage}" imagesrcset="${thumb(house.heroImage)} 600w, ${house.heroImage} 1600w" imagesizes="100vw" fetchpriority="high">`
-    : `<link rel="preload" as="image" href="${BRC('circuito-chico')}" fetchpriority="high">`;
+    : `<link rel="preload" as="image" href="${BRC('panoramica')}" imagesrcset="${BRC_SRCSET('panoramica')}" imagesizes="100vw" fetchpriority="high">`;
   return `<title>${esc(seo.title)}</title>
 <meta name="description" content="${esc(seo.description)}">
 <link rel="canonical" href="${abs(seo.path)}">

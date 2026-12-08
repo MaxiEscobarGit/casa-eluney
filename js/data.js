@@ -107,14 +107,12 @@ const ALT = {
   'shared-10': 'Flores junto al cerco del jardín de Casa Eluney',
   'shared-11': 'Maceta con flores en el jardín de Casa Eluney',
   'snow': 'Eluney, la perra de la casa, en la nieve',
-  'centro-civico': 'Catedral de Bariloche frente al lago Nahuel Huapi',
-  'circuito-chico': 'Vista de lagos, bosques y cerros del Circuito Chico',
-  'valle': 'Valle con bosque y montañas cerca de Bariloche',
-  'lago': 'Lago de agua azul rodeado de cerros nevados',
-  'cerro-catedral': 'Cumbre nevada del Cerro Catedral con vista a los lagos',
-  'refugio-frey': 'Refugio Frey junto a las agujas de granito',
-  'isla': 'Lago con una isla y bosque alrededor',
-  'refugio-atardecer': 'Refugio de montaña al atardecer junto a una laguna',
+  'panoramica': 'Lagos, bosques y cerros nevados cerca de Bariloche',
+  'lavandas': 'Lavandas en flor frente a un lago en Bariloche',
+  'lago-espejo': 'Cerro nevado reflejado en un lago rodeado de bosque',
+  'cerro-nevado': 'Montaña nevada reflejada en un lago en invierno',
+  'atardecer-lago': 'Lagos y cordillera nevada al atardecer',
+  'cerro-campanario': 'Vista de los lagos desde la cumbre del Cerro Campanario',
   'llao-llao': 'Hotel Llao Llao con el Cerro López de fondo',
 };
 
@@ -129,15 +127,16 @@ const HOUSE_RULES = [
 // Fotos del jardín y la casa en distintas estaciones (home, sección "El lugar").
 const GARDEN = ['/images/shared-04.webp', '/images/snow.jpeg', '/images/shared-07.webp', '/images/shared-01.webp', '/images/shared-08.webp', '/images/shared-02.webp', '/images/shared-05.webp', '/images/shared-03.webp'];
 
-// Paisajes de Bariloche usados como fondo (provisorios, a reemplazar por fotos en alta resolución).
+// Paisajes de Bariloche usados como fondo. Cada uno tiene versión grande (1920px) y para celular (-m, 900px).
 const BRC = (name) => `/images/bariloche/${name}.webp`;
+const BRC_SRCSET = (name) => `/images/bariloche/${name}-m.webp 900w, /images/bariloche/${name}.webp 1920w`;
 
-// Actividades cercanas (home, sección que se apila al scrollear).
+// Actividades cercanas (home, tarjetas que se apilan al scrollear).
 const ACTIVITIES = [
-  { name: 'Centro Cívico', img: 'centro-civico', text: 'La Catedral, la costanera y el lago Nahuel Huapi, a menos de cinco minutos de la casa.' },
   { name: 'Circuito Chico', img: 'llao-llao', text: 'Bosques, miradores y el Hotel Llao Llao: el paseo más clásico de Bariloche.' },
-  { name: 'Cerro Catedral', img: 'cerro-catedral', text: 'El centro de esquí más grande de Sudamérica. En verano, trekking con vista a toda la cordillera.' },
-  { name: 'Refugio Frey', img: 'refugio-frey', text: 'Una caminata de día entre lengas hasta las agujas de granito y la laguna Toncek.' },
+  { name: 'Cerro Campanario', img: 'cerro-campanario', pos: '50% 72%', text: 'La aerosilla sube en minutos a una de las vistas más lindas de los lagos.' },
+  { name: 'Lagos y playas', img: 'lago-espejo', text: 'Kayak, playas de piedra y lagos espejados a pocos kilómetros de la casa.' },
+  { name: 'Temporada de nieve', img: 'cerro-nevado', text: 'En invierno, el Cerro Catedral, el centro de esquí más grande de Sudamérica, queda a minutos.' },
 ];
 
 const waHref = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;

@@ -90,23 +90,33 @@ function setupReviewsCarousel(wrap) {
   wrap.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') hold(); });
   window.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse' && wrap._pausedUntil === Infinity) release(); });
 }
+// Sólo se anima mientras el carrusel está en pantalla: ahorra batería en el celular.
+const reviewsOnScreen = new Set();
+const reviewsIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) reviewsOnScreen.add(e.target); else reviewsOnScreen.delete(e.target);
+}));
+document.querySelectorAll('.reviews-wrap').forEach((w) => reviewsIO.observe(w));
 let lastFrame = performance.now();
 function tickReviews(now) {
   const dt = Math.min(now - lastFrame, 100) / 1000;
   lastFrame = now;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.reviews-wrap').forEach((wrap) => {
+  reviewsOnScreen.forEach((wrap) => {
     setupReviewsCarousel(wrap);
     // Si el usuario lo movió (dedo, trackpad, momentum), seguimos desde donde lo dejó.
     if (Math.abs(wrap.scrollLeft - wrap._pos) > 2) { wrap._pos = wrap.scrollLeft; wrap._pausedUntil = Math.max(wrap._pausedUntil, now + RESUME_AFTER); }
     if (reduce || now < wrap._pausedUntil) return;
-    const cards = wrap.querySelectorAll('.review-card');
-    const half = cards[cards.length / 2].offsetLeft - cards[0].offsetLeft;
+    if (!wrap._half) {
+      const cards = wrap.querySelectorAll('.review-card');
+      wrap._half = cards[cards.length / 2].offsetLeft - cards[0].offsetLeft;
+    }
+    const half = wrap._half;
     wrap._pos += REVIEWS_SPEED * dt;
     if (wrap._pos >= half) wrap._pos -= half;
     wrap.scrollLeft = wrap._pos;
   });
   requestAnimationFrame(tickReviews);
+window.addEventListener('resize', () => document.querySelectorAll('.reviews-wrap').forEach((w) => { w._half = 0; }));
 }
 requestAnimationFrame(tickReviews);
 
@@ -130,19 +140,34 @@ if (words) {
 }
 const wordEls = words ? [...words.querySelectorAll('.w')] : [];
 
-const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
+// En pantallas chicas se dejan sólo los parallax de fondo (los más vistosos) para que el scroll vaya fluido.
+const SMALL = matchMedia('(max-width: 720px)').matches;
+const parallaxEls = [...document.querySelectorAll('[data-parallax]')]
+  .filter((el) => !SMALL || Math.abs(Number(el.dataset.parallax)) >= 0.15);
+const visible = new Set();
+const visibleIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+  const el = e.target._fx;
+  if (e.isIntersecting) visible.add(el); else visible.delete(el);
+}), { rootMargin: '25% 0px' });
+parallaxEls.forEach((el) => { el.parentElement._fx = el; visibleIO.observe(el.parentElement); });
 const heroBg = document.querySelector('[data-hero]');
 const heroContent = document.querySelector('[data-hero-content]');
 const drift = document.querySelector('[data-drift]');
 const stackCards = [...document.querySelectorAll('.stack-card')];
 
+// En el celular la barra del navegador cambia innerHeight al scrollear; se actualiza sólo si cambia el ancho.
+let stableVh = window.innerHeight;
+let lastW = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth !== lastW) { lastW = window.innerWidth; stableVh = window.innerHeight; }
+});
 let lastY = window.scrollY;
 let ticking = false;
 
 function frame() {
   ticking = false;
   const y = window.scrollY;
-  const vh = window.innerHeight;
+  const vh = stableVh;
 
   // Header: transparente sobre el hero, sólido después; se esconde al bajar y vuelve al subir.
   const heroEnd = hero ? hero.offsetHeight - 80 : 0;
@@ -159,13 +184,12 @@ function frame() {
     const p = Math.min(y / vh, 1);
     heroBg.style.transform = `translate3d(0,${y * 0.35}px,0) scale(${1 + p * 0.12})`;
     heroContent.style.transform = `translate3d(0,${y * 0.15}px,0)`;
-    heroContent.style.opacity = String(1 - p * 1.3);
+    heroContent.style.opacity = String(Math.max(1 - p * 1.3, 0));
   }
 
   // Parallax: cada elemento se mueve según su distancia al centro de la pantalla.
-  for (const el of parallaxEls) {
+  for (const el of visible) {
     const r = el.parentElement.getBoundingClientRect();
-    if (r.bottom < -200 || r.top > vh + 200) continue;
     const offset = (r.top + r.height / 2 - vh / 2) * Number(el.dataset.parallax);
     el.style.transform = `translate3d(0,${offset.toFixed(1)}px,0)`;
   }
@@ -173,9 +197,11 @@ function frame() {
   // Manifiesto: las palabras se encienden a medida que el párrafo sube.
   if (wordEls.length) {
     const r = words.getBoundingClientRect();
+    if (r.bottom > -vh && r.top < vh * 2) {
     const p = Math.min(Math.max((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0), 1);
     const lit = Math.round(p * wordEls.length);
-    wordEls.forEach((w, n) => w.classList.toggle('on', n < lit));
+    if (lit !== words._lit) { words._lit = lit; wordEls.forEach((w, n) => w.classList.toggle('on', n < lit)); }
+    }
   }
 
   // "Eluney" gigante que se desliza de costado.
@@ -185,14 +211,21 @@ function frame() {
   }
 
   // Actividades: cuando una tarjeta tapa a la anterior, la de atrás se achica y oscurece.
-  stackCards.forEach((card, n) => {
-    const next = stackCards[n + 1];
-    if (!next) return;
-    const p = Math.min(Math.max(1 - next.getBoundingClientRect().top / vh, 0), 1);
-    const inner = card.firstElementChild;
-    inner.style.transform = `scale(${1 - p * 0.08})`;
-    inner.style.setProperty('--dim', (p * 0.55).toFixed(3));
-  });
+  if (stackCards.length) {
+    const sr = stackCards[0].parentElement.getBoundingClientRect();
+    if (sr.bottom > 0 && sr.top < vh) {
+      stackCards.forEach((card, n) => {
+        const next = stackCards[n + 1];
+        if (!next) return;
+        const p = Math.min(Math.max(1 - next.getBoundingClientRect().top / vh, 0), 1);
+        if (p === card._p) return;
+        card._p = p;
+        const inner = card.firstElementChild;
+        inner.style.transform = `scale(${(1 - p * 0.08).toFixed(4)})`;
+        inner.style.setProperty('--dim', (p * 0.55).toFixed(3));
+      });
+    }
+  }
 }
 
 function requestFrame() {
