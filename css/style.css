@@ -52,8 +52,6 @@ a:hover .arrow{transform:translateX(5px)}
 #main-nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor}
 .site-header.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .site-header.solid .header-inner{border-color:transparent}
-.site-header.hide{transform:translateY(-100%)}
-.site-header{transition:background .35s,color .35s,box-shadow .35s,transform .45s var(--ease)}
 
 .nav-toggle{display:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;color:inherit;flex-direction:column;justify-content:center;align-items:center;gap:7px}
 .nav-toggle span{display:block;width:22px;height:1.5px;background:currentColor;transition:transform .3s var(--ease)}

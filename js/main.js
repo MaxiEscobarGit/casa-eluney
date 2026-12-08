@@ -161,7 +161,6 @@ let lastW = window.innerWidth;
 window.addEventListener('resize', () => {
   if (window.innerWidth !== lastW) { lastW = window.innerWidth; stableVh = window.innerHeight; }
 });
-let lastY = window.scrollY;
 let ticking = false;
 
 function frame() {
@@ -169,13 +168,9 @@ function frame() {
   const y = window.scrollY;
   const vh = stableVh;
 
-  // Header: transparente sobre el hero, sólido después; se esconde al bajar y vuelve al subir.
+  // Header fijo: transparente sobre el hero y sólido después.
   const heroEnd = hero ? hero.offsetHeight - 80 : 0;
   header.classList.toggle('solid', y > heroEnd);
-  const menuOpen = navMobile.classList.contains('open');
-  header.classList.toggle('hide', !menuOpen && y > heroEnd + 200 && y > lastY + 2);
-  if (y < lastY - 2) header.classList.remove('hide');
-  lastY = y;
 
   if (REDUCE) return;
 
