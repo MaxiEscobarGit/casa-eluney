@@ -28,11 +28,13 @@ navToggle.addEventListener('click', (e) => {
   e.stopPropagation();
   const open = navMobile.classList.toggle('open');
   navToggle.setAttribute('aria-expanded', open);
+  document.getElementById('site-header').classList.toggle('menu-open', open);
 });
 
 function closeMobileNav() {
   navMobile.classList.remove('open');
   navToggle.setAttribute('aria-expanded', 'false');
+  document.getElementById('site-header').classList.remove('menu-open');
 }
 document.addEventListener('click', (e) => {
   if (!navMobile.contains(e.target)) closeMobileNav();
@@ -49,6 +51,7 @@ const lbCount = lightbox.querySelector('.lb-count');
 function openLightbox(photos, index, name) {
   lbTrack.innerHTML = photos.map((src, n) => `<div class="lb-slide"><img src="${src}" alt="${(ALT[src.split('/').pop().replace(/\.\w+$/, '')] || `Foto ${n + 1} de ${name}`).replace(/"/g, '&quot;')}" loading="${Math.abs(n - index) < 2 ? 'eager' : 'lazy'}"></div>`).join('');
   lightbox.showModal();
+  document.body.classList.add('no-scroll');
   lbTrack.scrollLeft = index * lbTrack.clientWidth;
   updateCount();
 }
@@ -58,6 +61,7 @@ function updateCount() {
   lbCount.textContent = `${Math.min(n, total)} / ${total}`;
 }
 lbTrack.addEventListener('scroll', updateCount, { passive: true });
+lightbox.addEventListener('close', () => document.body.classList.remove('no-scroll'));
 lightbox.querySelector('.lb-close').addEventListener('click', () => lightbox.close());
 lightbox.addEventListener('click', (e) => { if (e.target.classList.contains('lb-slide')) lightbox.close(); });
 lightbox.addEventListener('keydown', (e) => {
@@ -140,20 +144,25 @@ if (words) {
 }
 const wordEls = words ? [...words.querySelectorAll('.w')] : [];
 
-// En pantallas chicas se dejan sólo los parallax de fondo (los más vistosos) para que el scroll vaya fluido.
-const SMALL = matchMedia('(max-width: 720px)').matches;
-const parallaxEls = [...document.querySelectorAll('[data-parallax]')]
-  .filter((el) => !SMALL || Math.abs(Number(el.dataset.parallax)) >= 0.15);
+// En el celular el scroll lo mueve el sistema en otro hilo: cualquier efecto hecho con JS llega tarde
+// y se ve trabado. Ahí sólo quedan los efectos que hace el propio navegador (CSS ligado al scroll, ver
+// style.css) y las apariciones; el resto se apaga.
+const TOUCH = matchMedia('(hover: none), (pointer: coarse), (max-width: 820px)').matches;
+// Si el navegador anima el hero y los fondos por su cuenta (animation-timeline), JS no los toca.
+const CSS_SCROLL = CSS.supports('animation-timeline: view()');
+const parallaxEls = TOUCH ? [] : [...document.querySelectorAll('[data-parallax]')]
+  .filter((el) => !(CSS_SCROLL && el.classList.contains('band-bg')));
 const visible = new Set();
 const visibleIO = new IntersectionObserver((entries) => entries.forEach((e) => {
   const el = e.target._fx;
   if (e.isIntersecting) visible.add(el); else visible.delete(el);
 }), { rootMargin: '25% 0px' });
 parallaxEls.forEach((el) => { el.parentElement._fx = el; visibleIO.observe(el.parentElement); });
-const heroBg = document.querySelector('[data-hero]');
+const JS_HERO = !TOUCH && !CSS_SCROLL;
+const heroBg = JS_HERO ? document.querySelector('[data-hero]') : null;
 const heroContent = document.querySelector('[data-hero-content]');
-const drift = document.querySelector('[data-drift]');
-const stackCards = [...document.querySelectorAll('.stack-card')];
+const drift = TOUCH ? null : document.querySelector('[data-drift]');
+const stackCards = TOUCH ? [] : [...document.querySelectorAll('.stack-card')];
 
 // En el celular la barra del navegador cambia innerHeight al scrollear; se actualiza sólo si cambia el ancho.
 let stableVh = window.innerHeight;
